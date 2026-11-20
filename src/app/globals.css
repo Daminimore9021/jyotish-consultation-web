@@ -1,26 +1,112 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
+@theme {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  
+  --color-primary: var(--primary);
+  --color-primary-dark: var(--primary-dark);
+  
+  --color-accent: var(--accent);
+  
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  
+  --color-border: var(--border);
+
+  --font-sans: var(--font-inter), sans-serif;
+  --font-serif: var(--font-playfair), serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  /* Astrotalk Inspired Premium Dark Theme */
+  --background: #0A0705; /* Extremely dark warm brown/black */
+  --foreground: #F8F6F4;
+  
+  --surface: #140E0A; /* Slightly lighter deep brown for cards */
+  --surface-elevated: #1F1610;
+  
+  --primary: #E5853B; /* Astrotalk Orange/Gold */
+  --primary-dark: #C46A0A; /* Deep Astrotalk Bronze */
+  
+  --accent: #D9A441; /* Astrotalk Golden Accent */
+  --accent-gold: #F5ECD4; /* Light cream gold for text accents */
+  
+  --text-primary: #FFFFFF; 
+  --text-secondary: #D1CEC7; /* Warm gray */
+  
+  --border: rgba(229, 133, 59, 0.25); /* Thin orange/gold borders */
+}
+
+html,
+body {
+  overflow-x: hidden;
+  max-width: 100vw;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* Deep warm starry background effect */
+  background-image: 
+    radial-gradient(circle at 15% 0%, rgba(229, 133, 59, 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 85% 80%, rgba(217, 164, 65, 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 50% 50%, rgba(15, 10, 6, 1) 0%, rgba(10, 7, 5, 1) 100%);
+  background-attachment: fixed;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: 0.05em;
+}
+
+/* Glassmorphism utilities tailored to the reference */
+.glass {
+  background: linear-gradient(135deg, rgba(30, 20, 15, 0.6) 0%, rgba(15, 10, 5, 0.8) 100%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+}
+
+.glass-panel {
+  background: rgba(20, 15, 10, 0.4);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(229, 133, 59, 0.15);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+}
+
+/* Custom glowing text */
+.text-glow {
+  text-shadow: 0 0 20px rgba(229, 133, 59, 0.5);
+}
+
+/* Utilities for smooth transitions */
+.transition-all-smooth {
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 300ms;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--surface-elevated);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
 }
