@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Sparkles, Send, Bot, User } from "lucide-react";
+import { Sun, Send, Compass, User } from "lucide-react";
 
 const prompts = [
   "When should I change my job?",
@@ -17,9 +17,9 @@ export default function AstroAI() {
       <div className="container mx-auto px-6 relative z-10">
         <div className="text-center mb-12">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary/30 bg-primary/5 mb-6">
-            <Sparkles className="w-4 h-4 text-primary" />
+            <Sun className="w-4 h-4 text-primary" />
             <span className="text-xs font-semibold tracking-widest uppercase text-primary/90">
-              Astro AI
+              Vedic Jyotish Q&A
             </span>
           </div>
           <h2 className="font-serif text-4xl md:text-5xl text-white mb-4">
@@ -51,7 +51,7 @@ export default function AstroAI() {
             {/* AI Response */}
             <div className="flex gap-4 items-start">
               <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-accent to-primary flex-shrink-0 flex items-center justify-center">
-                <Bot className="w-4 h-4 text-white" />
+                <Sun className="w-4 h-4 text-white" />
               </div>
               <div className="glass text-white px-5 py-4 rounded-2xl rounded-tl-sm text-sm border border-primary/20 space-y-3">
                 <p>

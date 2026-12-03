@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -11,6 +13,7 @@
   --color-primary-dark: var(--primary-dark);
   
   --color-accent: var(--accent);
+  --color-accent-gold: var(--accent-gold);
   
   --color-text-primary: var(--text-primary);
   --color-text-secondary: var(--text-secondary);
@@ -22,28 +25,48 @@
 }
 
 :root {
-  /* Astrotalk Inspired Premium Dark Theme */
-  --background: #0A0705; /* Extremely dark warm brown/black */
-  --foreground: #F8F6F4;
+  /* Astrotalk Authentic Light & Surya Amber Theme: Real Commercial Vedic Portal */
+  --background: #FAF9F6; /* Clean warm ivory canvas */
+  --foreground: #0F172A; /* Deep Slate 900 for maximum readability & trust */
   
-  --surface: #140E0A; /* Slightly lighter deep brown for cards */
-  --surface-elevated: #1F1610;
+  --surface: #FFFFFF; /* Pure clean white card surface */
+  --surface-elevated: #FFFDF9; /* Soft ivory elevated card */
   
-  --primary: #E5853B; /* Astrotalk Orange/Gold */
-  --primary-dark: #C46A0A; /* Deep Astrotalk Bronze */
+  --primary: #F59E0B; /* Astrotalk Signature Surya Amber */
+  --primary-dark: #D97706; /* Deep Saffron Ochre */
   
-  --accent: #D9A441; /* Astrotalk Golden Accent */
-  --accent-gold: #F5ECD4; /* Light cream gold for text accents */
+  --accent: #D97706; /* Sacred Saffron / Deep Gold */
+  --accent-gold: #FEF3C7; /* Soft amber cream */
   
-  --text-primary: #FFFFFF; 
-  --text-secondary: #D1CEC7; /* Warm gray */
+  --text-primary: #0F172A; /* Deep Charcoal Slate */
+  --text-secondary: #475569; /* Slate 600 body text */
   
-  --border: rgba(229, 133, 59, 0.25); /* Thin orange/gold borders */
+  --border: #E2E8F0; /* Clean, crisp card borders */
+}
+
+.dark {
+  /* Spiritual Vedic Midnight Dark Theme */
+  --background: #0B0F19; /* Deep midnight cosmic slate */
+  --foreground: #F8FAFC; /* Light slate 50 */
+  
+  --surface: #111827; /* Elevated midnight card surface */
+  --surface-elevated: #1E293B; /* Slate 800 */
+  
+  --primary: #F59E0B; /* Astrotalk Signature Surya Amber */
+  --primary-dark: #D97706; /* Deep Saffron Ochre */
+  
+  --accent: #FBBF24; /* Sacred Surya Gold */
+  --accent-gold: #78350F;
+  
+  --text-primary: #F8FAFC; /* Pure Light Text */
+  --text-secondary: #94A3B8; /* Slate 400 */
+  
+  --border: #1E293B; /* Subtle dark border */
 }
 
 html,
 body {
-  overflow-x: hidden;
+  overflow-x: clip;
   max-width: 100vw;
 }
 
@@ -53,60 +76,80 @@ body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  /* Deep warm starry background effect */
-  background-image: 
-    radial-gradient(circle at 15% 0%, rgba(229, 133, 59, 0.08) 0%, transparent 40%),
-    radial-gradient(circle at 85% 80%, rgba(217, 164, 65, 0.08) 0%, transparent 40%),
-    radial-gradient(circle at 50% 50%, rgba(15, 10, 6, 1) 0%, rgba(10, 7, 5, 1) 100%);
+  background-image: linear-gradient(180deg, #FFFDF9 0%, #FAF9F6 100%);
   background-attachment: fixed;
 }
 
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-serif);
-  font-weight: 400;
-  letter-spacing: 0.05em;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: #0F172A;
 }
 
-/* Glassmorphism utilities tailored to the reference */
-.glass {
-  background: linear-gradient(135deg, rgba(30, 20, 15, 0.6) 0%, rgba(15, 10, 5, 0.8) 100%);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--border);
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+.dark body {
+  background-image: linear-gradient(180deg, #0B0F19 0%, #0F172A 100%);
+  color: #F8FAFC;
 }
 
-.glass-panel {
-  background: rgba(20, 15, 10, 0.4);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(229, 133, 59, 0.15);
-  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+.dark h1, .dark h2, .dark h3, .dark h4, .dark h5, .dark h6 {
+  color: #F8FAFC;
 }
 
-/* Custom glowing text */
-.text-glow {
-  text-shadow: 0 0 20px rgba(229, 133, 59, 0.5);
+/* Commercial Card Elevation Utilities */
+.card-clean {
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  box-shadow: 0 4px 16px -2px rgba(15, 23, 42, 0.05);
+  border-radius: 1.25rem;
 }
 
-/* Utilities for smooth transitions */
-.transition-all-smooth {
-  transition-property: all;
-  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-  transition-duration: 300ms;
+.card-clean:hover {
+  border-color: #FBBF24;
+  box-shadow: 0 8px 24px -4px rgba(245, 158, 11, 0.12);
 }
 
-/* Custom scrollbar */
+.dark .card-clean {
+  background-color: #111827;
+  border-color: #1E293B;
+  box-shadow: 0 4px 16px -2px rgba(0, 0, 0, 0.4);
+}
+
+.dark .card-clean:hover {
+  border-color: #F59E0B;
+  box-shadow: 0 8px 24px -4px rgba(245, 158, 11, 0.2);
+}
+
+/* Custom commercial scrollbar (Smooth & High Visibility) */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #F59E0B #F1F5F9;
+}
+
+.dark * {
+  scrollbar-color: #F59E0B #1E293B;
+}
+
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 8px;
+  height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--background);
+  background: #F1F5F9;
+  border-radius: 9999px;
+}
+.dark ::-webkit-scrollbar-track {
+  background: #0F172A;
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--surface-elevated);
-  border-radius: 4px;
+  background: #F59E0B;
+  border-radius: 9999px;
+  border: 2px solid #F1F5F9;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #F59E0B;
+  border: 2px solid #0F172A;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--primary);
+  background: #D97706;
 }

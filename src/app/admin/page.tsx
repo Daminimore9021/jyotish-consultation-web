@@ -2,7 +2,7 @@
 
 import { 
   Users, UserCheck, Activity, DollarSign, ShoppingBag, 
-  ArrowUpRight, ArrowDownRight, PhoneCall, Bot 
+  ArrowUpRight, ArrowDownRight, PhoneCall, Compass 
 } from "lucide-react";
 import { 
   LineChart, Line, XAxis, YAxis, CartesianGrid, 
@@ -46,7 +46,7 @@ export default function AdminDashboard() {
         <StatCard title="Total Users" value="125,430" trend="+12.4%" isPositive={true} icon={Users} />
         <StatCard title="Total Revenue" value="$42,890" trend="+8.2%" isPositive={true} icon={DollarSign} />
         <StatCard title="Consultations Today" value="1,248" trend="-3.1%" isPositive={false} icon={PhoneCall} />
-        <StatCard title="AI Queries Today" value="45,912" trend="+22.4%" isPositive={true} icon={Bot} />
+        <StatCard title="Kundli Generated Today" value="45,912" trend="+22.4%" isPositive={true} icon={Compass} />
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">

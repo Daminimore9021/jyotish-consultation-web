@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { KundliData } from "@/lib/kundliCalculator";
-import { Sparkles, Info } from "lucide-react";
+import { Compass, Info } from "lucide-react";
 
 interface KundliChartProps {
   kundli: KundliData;
@@ -46,7 +46,7 @@ export default function KundliChart({ kundli }: KundliChartProps) {
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6 pb-5 border-b border-white/10">
         <div>
           <div className="flex items-center gap-2">
-            <Sparkles className="w-4 h-4 text-primary" />
+            <Compass className="w-4 h-4 text-primary" />
             <span className="text-xs font-semibold tracking-widest uppercase text-primary">
               Vedic Kundli Chakra
             </span>

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, Suspense } from "react";
 import { useParams, useSearchParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
@@ -13,7 +13,9 @@ import {
   Volume2,
   VolumeX,
   Send,
-  Sparkles,
+  Sun,
+  Compass,
+  User,
   Clock,
   ShieldCheck,
   FileText,
@@ -42,7 +44,7 @@ const PRESET_QUESTIONS = [
   "Which energized gemstone or rudraksha should I wear?"
 ];
 
-export default function ConsultationPage() {
+function ConsultationContent() {
   const router = useRouter();
   const params = useParams();
   const searchParams = useSearchParams();
@@ -172,8 +174,12 @@ export default function ConsultationPage() {
           {/* Astrologer Identity */}
           <div className="flex items-center gap-3">
             <div className="relative">
-              <div className="w-11 h-11 rounded-2xl bg-primary/20 border border-primary/40 flex items-center justify-center text-primary shadow-md">
-                <Sparkles className="w-5 h-5 text-accent" />
+              <div className="w-11 h-11 rounded-2xl overflow-hidden border border-primary/40 flex items-center justify-center text-primary shadow-md bg-primary/20">
+                {astrologer.avatar ? (
+                  <img src={astrologer.avatar} alt={astrologer.name} className="w-full h-full object-cover" />
+                ) : (
+                  <Sun className="w-5 h-5 text-accent" />
+                )}
               </div>
               <span className="absolute -bottom-1 -right-1 w-3.5 h-3.5 rounded-full bg-green-500 border-2 border-background animate-pulse" />
             </div>
@@ -199,7 +205,7 @@ export default function ConsultationPage() {
 
             {/* Free consultation badge */}
             <div className="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-xs text-emerald-400 font-medium">
-              <Sparkles className="w-3.5 h-3.5 text-accent" />
+              <ShieldCheck className="w-3.5 h-3.5 text-accent" />
               <span>Free Session</span>
             </div>
 
@@ -243,8 +249,12 @@ export default function ConsultationPage() {
                     className={`flex gap-3 max-w-xl ${isUser ? "ml-auto justify-end" : "mr-auto justify-start"}`}
                   >
                     {!isUser && (
-                      <div className="w-8 h-8 rounded-full bg-primary/20 border border-primary/30 flex items-center justify-center text-primary shrink-0 self-end mb-1">
-                        <Sparkles className="w-4 h-4 text-accent" />
+                      <div className="w-8 h-8 rounded-full overflow-hidden border border-primary/30 flex items-center justify-center text-primary shrink-0 self-end mb-1 bg-primary/20">
+                        {astrologer.avatar ? (
+                          <img src={astrologer.avatar} alt={astrologer.name} className="w-full h-full object-cover" />
+                        ) : (
+                          <Sun className="w-4 h-4 text-accent" />
+                        )}
                       </div>
                     )}
                     <div>
@@ -302,12 +312,12 @@ export default function ConsultationPage() {
                 value={inputMessage}
                 onChange={(e) => setInputMessage(e.target.value)}
                 placeholder="Type your question for the Astrologer..."
-                className="flex-1 px-4 py-3 bg-surface-elevated border border-white/10 rounded-2xl text-white text-sm focus:outline-none focus:border-primary transition-colors"
+                className="flex-1 h-12 px-4 bg-surface-elevated border border-white/10 rounded-2xl text-white text-sm focus:outline-none focus:border-primary transition-colors"
               />
               <button
                 type="submit"
                 disabled={!inputMessage.trim()}
-                className="p-3 bg-gradient-to-r from-primary to-accent text-white rounded-2xl shadow-md shadow-primary/20 hover:opacity-95 disabled:opacity-40 transition-all shrink-0"
+                className="w-12 h-12 flex items-center justify-center bg-gradient-to-r from-primary to-accent text-white rounded-2xl shadow-md shadow-primary/20 hover:opacity-95 active:scale-95 disabled:opacity-40 transition-all shrink-0"
               >
                 <Send className="w-5 h-5" />
               </button>
@@ -340,7 +350,7 @@ export default function ConsultationPage() {
                 className="absolute w-80 h-80 rounded-full border border-primary/30"
               />
               <div className="w-36 h-36 rounded-full bg-surface-elevated border-4 border-primary shadow-[0_0_40px_rgba(229,133,59,0.4)] relative z-10 flex flex-col items-center justify-center text-center p-3">
-                <Sparkles className="w-10 h-10 text-accent mb-1 animate-pulse" />
+                <Sun className="w-10 h-10 text-accent mb-1 animate-pulse" />
                 <span className="font-serif text-xs font-bold text-white leading-tight">Vinod Kumar Joshi</span>
               </div>
             </div>
@@ -361,7 +371,7 @@ export default function ConsultationPage() {
             <div className="flex items-center gap-4 sm:gap-6 bg-surface-elevated/90 px-6 py-3.5 rounded-full border border-white/10 shadow-2xl">
               <button
                 onClick={() => setIsMicMuted(!isMicMuted)}
-                className={`p-3.5 rounded-full border transition-all ${
+                className={`w-12 h-12 rounded-full border transition-all flex items-center justify-center ${
                   isMicMuted
                     ? "bg-red-500/20 text-red-400 border-red-500/40"
                     : "bg-surface hover:bg-white/10 text-white border-white/10"
@@ -373,7 +383,7 @@ export default function ConsultationPage() {
 
               <button
                 onClick={() => setIsSpeakerMuted(!isSpeakerMuted)}
-                className={`p-3.5 rounded-full border transition-all ${
+                className={`w-12 h-12 rounded-full border transition-all flex items-center justify-center ${
                   isSpeakerMuted
                     ? "bg-amber-500/20 text-amber-400 border-amber-500/40"
                     : "bg-surface hover:bg-white/10 text-white border-white/10"
@@ -385,7 +395,7 @@ export default function ConsultationPage() {
 
               <button
                 onClick={() => setIsInCallChatOpen(true)}
-                className="p-3.5 rounded-full bg-surface hover:bg-white/10 text-white border border-white/10 transition-colors"
+                className="w-12 h-12 rounded-full bg-surface hover:bg-white/10 text-white border border-white/10 transition-colors flex items-center justify-center"
                 title="Open In-Call Chat"
               >
                 <MessageSquare className="w-5 h-5 text-primary" />
@@ -393,7 +403,7 @@ export default function ConsultationPage() {
 
               <button
                 onClick={handleEndSession}
-                className="p-4 rounded-full bg-red-600 hover:bg-red-500 text-white shadow-lg shadow-red-600/30 transition-transform hover:scale-105"
+                className="w-14 h-14 rounded-full bg-red-600 hover:bg-red-500 text-white shadow-lg shadow-red-600/30 transition-transform hover:scale-105 flex items-center justify-center"
                 title="End Audio Call"
               >
                 <PhoneOff className="w-6 h-6" />
@@ -591,5 +601,13 @@ export default function ConsultationPage() {
         )}
       </AnimatePresence>
     </div>
+  );
+}
+
+export default function ConsultationPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-background flex items-center justify-center text-accent">Loading Consultation Room...</div>}>
+      <ConsultationContent />
+    </Suspense>
   );
 }

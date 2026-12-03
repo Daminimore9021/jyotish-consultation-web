@@ -1,172 +1,222 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import {
   MessageSquare,
   Phone,
+  Star,
   ShieldCheck,
-  Calendar,
-  Sparkles,
-  ArrowRight,
   CheckCircle2,
+  ArrowRight,
+  Filter,
 } from "lucide-react";
-import { MAIN_ASTROLOGER } from "@/data/astrologyData";
+import { ASTROLOGERS, CATEGORIES, Astrologer } from "@/data/astrologyData";
 import BookingModal from "@/components/booking/BookingModal";
+import { useLanguage } from "@/context/LanguageContext";
 
 export default function AstrologerShowcase() {
-  const astro = MAIN_ASTROLOGER;
+  const { t } = useLanguage();
+  const [selectedCategory, setSelectedCategory] = useState<string>("All");
+  const [activeAstrologer, setActiveAstrologer] = useState<Astrologer>(ASTROLOGERS[0]);
+  const [isBookingOpen, setIsBookingOpen] = useState<boolean>(false);
   const [bookingMode, setBookingMode] = useState<"chat" | "audio">("chat");
-  const [isModalOpen, setIsModalOpen] = useState(false);
 
-  const handleOpenBooking = (mode: "chat" | "audio") => {
+  const filteredAstrologers =
+    selectedCategory === "All"
+      ? ASTROLOGERS
+      : ASTROLOGERS.filter(
+        (a) =>
+          a.categories.includes(selectedCategory) ||
+          a.skills.some((s) => s.toLowerCase().includes(selectedCategory.toLowerCase()))
+      );
+
+  const handleOpenBooking = (astro: Astrologer, mode: "chat" | "audio") => {
+    setActiveAstrologer(astro);
     setBookingMode(mode);
-    setIsModalOpen(true);
+    setIsBookingOpen(true);
   };
 
   return (
-    <section className="py-20 relative overflow-hidden bg-surface/40 border-y border-white/5">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-12">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-primary/30 bg-primary/10 mb-3">
-            <Sparkles className="w-3.5 h-3.5 text-primary" />
-            <span className="text-[11px] font-semibold tracking-widest uppercase text-primary">
-              1-on-1 Vedic Consultation
+    <section id="astrologers-section" className="py-16 sm:py-20 relative overflow-hidden bg-slate-50/80 dark:bg-[#0B0F19] border-y border-slate-200 dark:border-slate-800 transition-colors duration-200">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+
+        {/* Section Top Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+          <div>
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-400 text-xs font-semibold mb-3">
+              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
+              <span>{t.astrologersOnline}</span>
+            </div>
+
+            <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl text-slate-900 dark:text-white font-bold">
+              {t.showcaseTitle}
+            </h2>
+
+            <p className="text-slate-600 dark:text-slate-300 text-xs sm:text-sm mt-2 max-w-2xl leading-relaxed">
+              {t.showcaseSubtitle}
+            </p>
+          </div>
+
+          <Link
+            href="/astrologers"
+            className="h-10 px-4 rounded-xl bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 hover:border-amber-400 inline-flex items-center justify-center gap-2 text-xs sm:text-sm text-amber-700 dark:text-amber-400 hover:text-amber-800 font-bold transition-all shrink-0 cursor-pointer shadow-sm"
+          >
+            <span>{t.navConsultAstrologers}</span>
+            <ArrowRight className="w-4 h-4 shrink-0" />
+          </Link>
+        </div>
+
+        {/* ================= BROWSE BY CATEGORY FILTER ================= */}
+        <div className="mb-10 p-4 sm:p-5 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div className="flex items-center justify-between mb-3">
+            <span className="text-[11px] font-bold text-amber-700 dark:text-amber-400 uppercase tracking-wider flex items-center gap-1.5">
+              <Filter className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 shrink-0" />
+              <span>Find the right astrologer, for You:</span>
+            </span>
+            <span className="text-[10px] text-slate-500 dark:text-slate-400 hidden sm:inline">
+              Showing {filteredAstrologers.length} verified experts
             </span>
           </div>
 
-          <h2 className="font-serif text-3xl sm:text-5xl text-white">
-            Consult Vinod Kumar Joshi
-          </h2>
+          <div className="flex gap-2 overflow-x-auto pb-1.5 scrollbar-none">
+            <button
+              onClick={() => setSelectedCategory("All")}
+              className={`h-8 sm:h-9 px-4 rounded-full text-xs font-bold transition-all whitespace-nowrap shrink-0 inline-flex items-center justify-center cursor-pointer active:scale-95 ${
+                selectedCategory === "All"
+                  ? "bg-amber-400 text-slate-950 shadow-sm"
+                  : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-slate-700"
+              }`}
+            >
+              {t.categoryAll}
+            </button>
 
-          <p className="text-text-secondary text-sm sm:text-base mt-3 leading-relaxed">
-            100% Private & Confidential sessions for Janam Kundli analysis, career direction,
-            marriage timing, and personalized Vedic remedies.
-          </p>
+            {CATEGORIES.map((cat) => (
+              <button
+                key={cat}
+                onClick={() => setSelectedCategory(cat)}
+                className={`h-8 sm:h-9 px-4 rounded-full text-xs font-medium transition-all whitespace-nowrap shrink-0 inline-flex items-center justify-center cursor-pointer active:scale-95 ${
+                  selectedCategory === cat
+                    ? "bg-amber-400 text-slate-950 font-bold shadow-sm"
+                    : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-slate-700"
+                }`}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
         </div>
 
-        {/* 2 Consultation Modes (Chat & Audio Call) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 max-w-4xl mx-auto gap-6 sm:gap-8">
-          
-          {/* Card 1: Live Chat */}
-          <div className="bg-surface/90 border border-white/10 hover:border-primary/40 rounded-3xl p-6 sm:p-8 backdrop-blur-xl shadow-lg transition-all flex flex-col justify-between group">
-            <div>
-              <div className="flex items-center justify-between mb-6">
-                <div className="w-14 h-14 rounded-2xl bg-primary/20 border border-primary/40 flex items-center justify-center text-primary group-hover:scale-105 transition-transform">
-                  <MessageSquare className="w-7 h-7" />
+        {/* ================= ASTROLOGERS CARDS GRID (Aligned Baseline Buttons) ================= */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+          {filteredAstrologers.map((astro) => (
+            <div
+              key={astro.id}
+              className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-amber-400 dark:hover:border-amber-400 rounded-3xl p-5 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col justify-between group hover:-translate-y-1 h-full"
+            >
+              <div className="flex-1 flex flex-col">
+                {/* Header: Badge & Status */}
+                <div className="flex items-center justify-between mb-3.5">
+                  <span
+                    className={`text-[10px] font-bold px-2 py-0.5 rounded-md uppercase tracking-wider ${
+                      astro.badge === "Celebrity"
+                        ? "bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800"
+                        : astro.badge === "Top Choice"
+                        ? "bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800"
+                        : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700"
+                      }`}
+                  >
+                    {astro.badge || "Verified"}
+                  </span>
+
+                  <span className="flex items-center gap-1.5 text-[10px] text-emerald-700 dark:text-emerald-400 font-semibold bg-emerald-50 dark:bg-emerald-950/40 px-2.5 py-0.5 rounded-full border border-emerald-200 dark:border-emerald-800">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse shrink-0" />
+                    Online
+                  </span>
                 </div>
-                <span className="text-xs bg-surface-elevated text-text-secondary px-3 py-1 rounded-full border border-white/10 font-medium">
-                  Instant Connect
-                </span>
+
+                {/* Avatar and Profile Overview */}
+                <div className="flex items-start gap-3.5 mb-3.5">
+                  <div className="relative shrink-0">
+                    <img
+                      src={astro.avatar}
+                      alt={astro.name}
+                      className="w-14 h-14 rounded-2xl object-cover border-2 border-slate-100 dark:border-slate-700 group-hover:border-amber-400 transition-colors shadow-sm"
+                    />
+                    <span className="absolute -bottom-1 -right-1 w-3.5 h-3.5 bg-emerald-500 rounded-full border-2 border-white dark:border-slate-900" />
+                  </div>
+
+                  <div className="flex-1 min-w-0">
+                    <h3 className="font-serif text-lg font-bold text-slate-900 dark:text-white group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors truncate">
+                      {astro.name}
+                    </h3>
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5">{astro.skills.slice(0, 2).join(", ")}</p>
+                    <p className="text-[10px] text-slate-400 dark:text-slate-500 truncate mt-0.5">{astro.languages.join(", ")}</p>
+                    <p className="text-[10px] text-amber-700 dark:text-amber-400 font-semibold mt-0.5">{astro.experienceYears} {t.yearsExp}</p>
+                  </div>
+                </div>
+
+                {/* Rating & Orders Bar */}
+                <div className="flex items-center justify-between py-2 px-3 bg-slate-50 dark:bg-slate-800/60 rounded-xl border border-slate-100 dark:border-slate-800 text-xs mb-3">
+                  <span className="flex items-center gap-1 font-bold text-amber-600 dark:text-amber-400">
+                    <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-500" />
+                    {astro.rating}
+                  </span>
+                  <span className="text-[10px] text-slate-500 dark:text-slate-400">
+                    {astro.reviewsCount.toLocaleString()}+ {t.ordersDone}
+                  </span>
+                </div>
+
+                {/* Pricing row */}
+                <div className="flex items-center justify-between text-xs mb-4">
+                  <span className="text-slate-500 dark:text-slate-400">Rate:</span>
+                  <div className="text-right">
+                    <span className="font-bold text-slate-900 dark:text-white text-sm">₹{astro.chatRatePerMin}/min</span>
+                    <span className="block text-[9px] text-emerald-600 dark:text-emerald-400 font-bold uppercase">{t.firstChatFree}</span>
+                  </div>
+                </div>
               </div>
 
-              <h3 className="font-serif text-2xl font-bold text-white mb-2">Live Chat</h3>
-              <p className="text-xs sm:text-sm text-text-secondary leading-relaxed mb-6">
-                Real-time text messaging with Vinod Kumar Joshi. Share birth details and get instant answers with live Kundli review.
-              </p>
+              {/* Action Buttons: Chat & Call aligned to exact baseline */}
+              <div className="grid grid-cols-2 gap-2 pt-3 border-t border-slate-100 dark:border-slate-800 mt-auto">
+                <button
+                  onClick={() => handleOpenBooking(astro, "chat")}
+                  className="h-10 px-3 bg-amber-400 hover:bg-amber-300 active:scale-[0.98] text-slate-950 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 shadow-sm cursor-pointer"
+                >
+                  <MessageSquare className="w-3.5 h-3.5 text-slate-950 shrink-0" />
+                  <span>{t.btnChat}</span>
+                </button>
 
-              <div className="space-y-2 mb-6 text-xs text-text-secondary">
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-primary shrink-0" />
-                  <span>Instant Q&A for career & marriage</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-primary shrink-0" />
-                  <span>Interactive Janam Kundli drawer</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-primary shrink-0" />
-                  <span>Personalized Graha Upay & guidance</span>
-                </div>
+                <button
+                  onClick={() => handleOpenBooking(astro, "audio")}
+                  className="h-10 px-3 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 active:scale-[0.98] border border-slate-200 dark:border-slate-700 hover:border-amber-400 text-slate-800 dark:text-slate-200 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+                >
+                  <Phone className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 shrink-0" />
+                  <span>{t.btnCall}</span>
+                </button>
               </div>
             </div>
-
-            <div className="border-t border-white/10 pt-4 flex items-center justify-between gap-3">
-              <div className="flex items-center gap-1.5 text-xs text-accent font-semibold">
-                <Sparkles className="w-3.5 h-3.5" />
-                <span>Free Consultation</span>
-              </div>
-
-              <button
-                onClick={() => handleOpenBooking("chat")}
-                className="px-5 py-2.5 bg-gradient-to-r from-primary to-accent text-white font-semibold rounded-xl text-xs shadow-md shadow-primary/20 hover:opacity-95 transition-all flex items-center gap-1.5"
-              >
-                <span>Chat Now</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </button>
-            </div>
-          </div>
-
-          {/* Card 2: Voice Call (Audio) */}
-          <div className="bg-surface/90 border border-white/10 hover:border-primary/40 rounded-3xl p-6 sm:p-8 backdrop-blur-xl shadow-lg transition-all flex flex-col justify-between group">
-            <div>
-              <div className="flex items-center justify-between mb-6">
-                <div className="w-14 h-14 rounded-2xl bg-primary/20 border border-primary/40 flex items-center justify-center text-primary group-hover:scale-105 transition-transform">
-                  <Phone className="w-7 h-7" />
-                </div>
-                <span className="text-xs bg-surface-elevated text-text-secondary px-3 py-1 rounded-full border border-white/10 font-medium">
-                  HD Voice Line
-                </span>
-              </div>
-
-              <h3 className="font-serif text-2xl font-bold text-white mb-2">Voice Call</h3>
-              <p className="text-xs sm:text-sm text-text-secondary leading-relaxed mb-6">
-                Direct private audio phone call with Vinod Kumar Joshi. Discuss detailed life issues, Dasha transitions, and remedies.
-              </p>
-
-              <div className="space-y-2 mb-6 text-xs text-text-secondary">
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-primary shrink-0" />
-                  <span>256-bit encrypted clear voice line</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-primary shrink-0" />
-                  <span>Personalized Graha Shanti Upay</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-primary shrink-0" />
-                  <span>In-depth Dasha & Kundli reading</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="border-t border-white/10 pt-4 flex items-center justify-between gap-3">
-              <div className="flex items-center gap-1.5 text-xs text-accent font-semibold">
-                <Sparkles className="w-3.5 h-3.5" />
-                <span>Free Consultation</span>
-              </div>
-
-              <button
-                onClick={() => handleOpenBooking("audio")}
-                className="px-5 py-2.5 bg-gradient-to-r from-primary to-accent text-white font-semibold rounded-xl text-xs shadow-md shadow-primary/20 hover:opacity-95 transition-all flex items-center gap-1.5"
-              >
-                <span>Call Now</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </button>
-            </div>
-          </div>
-
+          ))}
         </div>
 
-        {/* Schedule for later slot option */}
-        <div className="mt-8 text-center">
-          <button
-            onClick={() => handleOpenBooking("chat")}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-surface border border-white/10 hover:border-primary/40 text-xs text-text-secondary hover:text-white transition-colors"
+        {/* View All Astrologers Big CTA */}
+        <div className="mt-12 text-center">
+          <Link
+            href="/astrologers"
+            className="h-12 px-8 inline-flex items-center justify-center gap-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 hover:border-amber-500 text-slate-900 dark:text-white font-bold text-xs uppercase tracking-widest transition-all hover:bg-slate-50 dark:hover:bg-slate-700 hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer shadow-sm"
           >
-            <Calendar className="w-4 h-4 text-accent" />
-            <span>Prefer to choose an advance slot? <strong>Schedule an Appointment for Later Date & Time</strong></span>
-          </button>
+            <span>{t.navConsultAstrologers}</span>
+            <ArrowRight className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" />
+          </Link>
         </div>
 
       </div>
 
       {/* Booking Modal */}
       <BookingModal
-        astrologer={astro}
-        isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
+        astrologer={activeAstrologer}
+        isOpen={isBookingOpen}
+        onClose={() => setIsBookingOpen(false)}
         defaultMode={bookingMode}
       />
     </section>

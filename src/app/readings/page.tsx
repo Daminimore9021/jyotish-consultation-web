@@ -3,7 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import PageHero from "@/components/layout/PageHero";
-import { Sparkles, Compass, Heart, Briefcase, Moon, ArrowRight, ShieldCheck } from "lucide-react";
+import { Sun, Compass, Heart, Briefcase, Moon, ArrowRight, ShieldCheck } from "lucide-react";
 
 const READING_TYPES = [
   {
@@ -19,7 +19,7 @@ const READING_TYPES = [
     desc: "1-on-1 private consultation via Live Chat or Voice Call with certified Vedic Gurus.",
     badge: "24x7 Available",
     link: "/astrologers",
-    icon: Sparkles,
+    icon: Sun,
     action: "Consult Online"
   },
   {
@@ -43,8 +43,8 @@ const READING_TYPES = [
 export default function ReadingsPage() {
   return (
     <main className="flex-1 min-h-[60vh]">
-      <PageHero 
-        title="Astrological Readings & Reports" 
+      <PageHero
+        title="Astrological Readings & Reports"
         subtitle="Unveil the blueprint of your destiny with Vedic charts, personalized planetary transit reports, and live consultations."
       />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-10">
@@ -54,30 +54,30 @@ export default function ReadingsPage() {
             return (
               <div
                 key={item.title}
-                className="bg-surface/90 border border-primary/20 rounded-3xl p-8 backdrop-blur-xl shadow-lg hover:border-primary/40 transition-all flex flex-col justify-between"
+                className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-8 shadow-sm hover:shadow-xl hover:border-amber-400 dark:hover:border-amber-400 transition-all flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">
-                    <div className="w-12 h-12 rounded-2xl bg-primary/20 border border-primary/30 flex items-center justify-center text-primary">
+                    <div className="w-12 h-12 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 flex items-center justify-center text-amber-600 dark:text-amber-400">
                       <Icon className="w-6 h-6" />
                     </div>
-                    <span className="text-[11px] font-bold text-accent bg-accent/10 px-3 py-1 rounded-full border border-accent/20">
+                    <span className="text-[11px] font-bold text-amber-800 dark:text-amber-300 bg-amber-100 dark:bg-amber-950/60 px-3 py-1 rounded-full border border-amber-200 dark:border-amber-800">
                       {item.badge}
                     </span>
                   </div>
 
-                  <h3 className="font-serif text-2xl text-white mb-2">{item.title}</h3>
-                  <p className="text-xs sm:text-sm text-text-secondary leading-relaxed mb-6">
+                  <h3 className="font-serif text-2xl text-slate-900 dark:text-white mb-2">{item.title}</h3>
+                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
                     {item.desc}
                   </p>
                 </div>
 
                 <Link
                   href={item.link}
-                  className="inline-flex items-center justify-between w-full p-4 rounded-2xl bg-surface-elevated hover:bg-primary/20 border border-white/10 hover:border-primary/40 text-white transition-all text-xs font-semibold group"
+                  className="inline-flex items-center justify-between w-full p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/80 hover:bg-amber-50 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 hover:border-amber-400 text-slate-900 dark:text-white transition-all text-xs font-semibold group"
                 >
                   <span>{item.action}</span>
-                  <ArrowRight className="w-4 h-4 text-primary group-hover:translate-x-1 transition-transform" />
+                  <ArrowRight className="w-4 h-4 text-amber-600 dark:text-amber-400 group-hover:translate-x-1 transition-transform" />
                 </Link>
               </div>
             );

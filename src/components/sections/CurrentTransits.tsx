@@ -2,7 +2,7 @@
 
 import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
-import { Sparkles, Info } from "lucide-react";
+import { Compass, Info } from "lucide-react";
 
 const planets = [
   { name: "Saturn", sign: "Pisces", house: "10th House", period: "Mar 2025 - Feb 2028", impact: "Career", description: "Saturn is demanding discipline in your professional life. Focus on long-term structural goals." },
@@ -82,7 +82,7 @@ export default function CurrentTransits() {
                 <div className="space-y-6">
                   <div>
                     <div className="text-xs text-text-secondary uppercase tracking-wider mb-2 flex items-center gap-2">
-                      <Sparkles className="w-3 h-3" /> Impact Area
+                      <Compass className="w-3 h-3" /> Impact Area
                     </div>
                     <div className="inline-block bg-white/10 text-white px-3 py-1 rounded text-sm">
                       {planets[selectedPlanet].impact}

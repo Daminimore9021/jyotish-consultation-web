@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { Sparkles, Calendar, Clock, MapPin, User, ArrowRight, Share2, Printer, Bookmark, MessageSquare, Phone } from "lucide-react";
+import { Sun, Compass, Flame, Calendar, Clock, MapPin, User, ArrowRight, Share2, Printer, Bookmark, MessageSquare, Phone } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { calculateKundli, BirthDetails, KundliData } from "@/lib/kundliCalculator";
 import { POPULAR_CITIES } from "@/data/astrologyData";
@@ -80,7 +80,7 @@ export default function KundliPage() {
       {/* Page Title & Intro */}
       <div className="text-center max-w-3xl mx-auto">
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary/30 bg-primary/10 mb-4">
-          <Sparkles className="w-4 h-4 text-primary" />
+          <Compass className="w-4 h-4 text-primary" />
           <span className="text-xs font-semibold tracking-widest uppercase text-primary">
             Free Janam Kundli Generator
           </span>
@@ -123,7 +123,7 @@ export default function KundliPage() {
             <button
               type="button"
               onClick={handleUseMyProfile}
-              className="text-xs bg-primary/15 hover:bg-primary/25 text-accent border border-primary/30 px-3.5 py-2 rounded-xl transition-colors font-medium flex items-center gap-1.5"
+              className="h-9 px-3.5 inline-flex items-center justify-center text-xs bg-primary/15 hover:bg-primary/25 text-accent border border-primary/30 rounded-xl transition-colors font-medium gap-1.5"
             >
               <User className="w-3.5 h-3.5" />
               <span>Use My Profile</span>
@@ -144,7 +144,7 @@ export default function KundliPage() {
                 value={formData.name}
                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                 placeholder="Enter Name"
-                className="w-full px-3.5 py-2.5 bg-surface-elevated border border-white/10 rounded-xl text-white text-sm focus:outline-none focus:border-primary"
+                className="w-full h-11 px-3.5 bg-surface-elevated border border-white/10 rounded-xl text-white text-sm focus:outline-none focus:border-primary transition-colors"
               />
             </div>
           </div>
@@ -157,7 +157,7 @@ export default function KundliPage() {
             <select
               value={formData.gender}
               onChange={(e) => setFormData({ ...formData, gender: e.target.value as any })}
-              className="w-full px-3.5 py-2.5 bg-surface-elevated border border-white/10 rounded-xl text-white text-sm focus:outline-none focus:border-primary"
+              className="w-full h-11 px-3.5 bg-surface-elevated border border-white/10 rounded-xl text-white text-sm focus:outline-none focus:border-primary transition-colors"
             >
               <option value="male">Male (पुरुष)</option>
               <option value="female">Female (महिला)</option>
@@ -175,7 +175,7 @@ export default function KundliPage() {
               required
               value={formData.dob}
               onChange={(e) => setFormData({ ...formData, dob: e.target.value })}
-              className="w-full px-3.5 py-2.5 bg-surface-elevated border border-white/10 rounded-xl text-white text-sm focus:outline-none focus:border-primary [color-scheme:dark]"
+              className="w-full h-11 px-3.5 bg-surface-elevated border border-white/10 rounded-xl text-white text-sm focus:outline-none focus:border-primary transition-colors [color-scheme:dark]"
             />
           </div>
 
@@ -189,7 +189,7 @@ export default function KundliPage() {
               required
               value={formData.tob}
               onChange={(e) => setFormData({ ...formData, tob: e.target.value })}
-              className="w-full px-3.5 py-2.5 bg-surface-elevated border border-white/10 rounded-xl text-white text-sm focus:outline-none focus:border-primary [color-scheme:dark]"
+              className="w-full h-11 px-3.5 bg-surface-elevated border border-white/10 rounded-xl text-white text-sm focus:outline-none focus:border-primary transition-colors [color-scheme:dark]"
             />
           </div>
 
@@ -208,7 +208,7 @@ export default function KundliPage() {
                 setShowCityDropdown(true);
               }}
               placeholder="City, State"
-              className="w-full px-3.5 py-2.5 bg-surface-elevated border border-white/10 rounded-xl text-white text-sm focus:outline-none focus:border-primary"
+              className="w-full h-11 px-3.5 bg-surface-elevated border border-white/10 rounded-xl text-white text-sm focus:outline-none focus:border-primary transition-colors"
             />
 
             {showCityDropdown && filteredCities.length > 0 && (
@@ -236,9 +236,9 @@ export default function KundliPage() {
           <div className="lg:col-span-5 flex justify-end mt-2">
             <button
               type="submit"
-              className="w-full sm:w-auto px-8 py-3 bg-gradient-to-r from-primary to-accent text-white font-medium rounded-xl text-sm shadow-[0_0_20px_rgba(229,133,59,0.3)] hover:opacity-95 transition-opacity flex items-center justify-center gap-2"
+              className="w-full sm:w-auto h-12 px-8 bg-gradient-to-r from-primary to-accent text-white font-bold rounded-xl text-sm shadow-[0_0_20px_rgba(245,158,11,0.3)] hover:opacity-95 active:scale-[0.99] transition-all flex items-center justify-center gap-2"
             >
-              <Sparkles className="w-4 h-4" />
+              <Compass className="w-4 h-4" />
               <span>Generate Kundli Report</span>
             </button>
           </div>
@@ -288,7 +288,7 @@ export default function KundliPage() {
       <div className="flex flex-wrap items-center justify-between gap-4 p-4 bg-gradient-to-r from-primary/15 via-surface to-accent/15 rounded-2xl border border-primary/30">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-xl bg-primary/20 border border-primary/40 flex items-center justify-center text-primary">
-            <Sparkles className="w-5 h-5" />
+            <Flame className="w-5 h-5" />
           </div>
           <div>
             <h4 className="text-sm font-bold text-white">Have questions about your Kundli?</h4>

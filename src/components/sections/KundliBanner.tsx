@@ -3,7 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { Sparkles, Compass, Shield, ArrowRight, Star } from "lucide-react";
+import { Compass, Shield, ArrowRight, Star } from "lucide-react";
 
 export default function KundliBanner() {
   return (
@@ -16,7 +16,7 @@ export default function KundliBanner() {
           <div className="grid lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-8 space-y-4">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-primary/30 bg-primary/10">
-                <Sparkles className="w-3.5 h-3.5 text-primary" />
+                <Compass className="w-3.5 h-3.5 text-primary" />
                 <span className="text-[11px] font-semibold tracking-widest uppercase text-primary">
                   100% Free Vedic Janam Kundli
                 </span>

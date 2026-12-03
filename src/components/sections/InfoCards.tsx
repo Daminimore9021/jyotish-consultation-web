@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Sparkles, BookOpenText } from "lucide-react";
+import { Sun, BookOpenText } from "lucide-react";
 
 export default function InfoCards() {
   return (
@@ -24,7 +24,7 @@ export default function InfoCards() {
             <div className="absolute inset-0 bg-gradient-to-b from-background/80 to-background opacity-100" />
             <div className="absolute inset-0 bg-gradient-to-b from-primary/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
             
-            <Sparkles className="w-10 h-10 text-primary mb-6 relative z-10 drop-shadow-[0_0_15px_rgba(229,133,59,0.5)]" />
+            <Sun className="w-10 h-10 text-primary mb-6 relative z-10 drop-shadow-[0_0_15px_rgba(229,133,59,0.5)]" />
             <h3 className="font-serif text-3xl text-white mb-4 text-glow relative z-10">Become A Member</h3>
             <p className="text-[11px] text-text-secondary leading-loose mb-10 max-w-xs font-light relative z-10 opacity-80">
               Join our mystical community for exclusive personalized readings and cosmic insights every single month.

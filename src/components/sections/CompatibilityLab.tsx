@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Heart, Sparkles } from "lucide-react";
+import { Heart, Sun } from "lucide-react";
 
 const metrics = [
   { label: "Emotional", score: 88, color: "bg-rose-400" },
@@ -103,7 +103,7 @@ export default function CompatibilityLab() {
             <div className="mt-8 pt-6 border-t border-white/5 flex justify-between items-center">
               <span className="text-sm text-text-secondary">Traditional Kundli Score</span>
               <div className="flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-accent" />
+                <Sun className="w-4 h-4 text-accent" />
                 <span className="text-lg font-serif text-white">28 / 36</span>
               </div>
             </div>

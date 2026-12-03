@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Bookmark, Share2, Sparkles, MessageCircle } from "lucide-react";
+import { Bookmark, Share2, Sun, MessageCircle } from "lucide-react";
 
 const feedItems = [
   {
@@ -73,7 +73,7 @@ export default function DailyFeed() {
                 </button>
                 <div className="flex-1" />
                 <button className="flex items-center gap-2 text-sm text-primary hover:text-white transition-colors font-medium">
-                  <Sparkles className="w-4 h-4" /> Ask AI
+                  <MessageCircle className="w-4 h-4" /> Consult Astrologer
                 </button>
               </div>
             </motion.div>

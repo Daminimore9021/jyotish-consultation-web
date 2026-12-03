@@ -1,249 +1,244 @@
 "use client";
 
-import React, { useState } from "react";
-import { motion } from "framer-motion";
+import React, { useState, useMemo, Suspense } from "react";
+import { useSearchParams } from "next/navigation";
 import {
-  Star,
   MessageSquare,
   Phone,
+  Star,
   ShieldCheck,
-  Calendar,
-  Sparkles,
+  Search,
+  Filter,
   Award,
-  GraduationCap,
-  Clock,
   CheckCircle2,
-  Bookmark,
-  Heart,
 } from "lucide-react";
-import { MAIN_ASTROLOGER, Astrologer } from "@/data/astrologyData";
+import { ASTROLOGERS, CATEGORIES, Astrologer } from "@/data/astrologyData";
 import BookingModal from "@/components/booking/BookingModal";
 
-export default function AstrologerProfilePage() {
-  const astro = MAIN_ASTROLOGER;
-  const [bookingMode, setBookingMode] = useState<"chat" | "audio">("chat");
-  const [isModalOpen, setIsModalOpen] = useState(false);
+function AstrologersDirectoryContent() {
+  const searchParams = useSearchParams();
+  const initialType = searchParams.get("type") as "chat" | "audio" | null;
 
-  const handleOpenBooking = (mode: "chat" | "audio") => {
+  const [searchQuery, setSearchQuery] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState("All");
+  const [sortBy, setSortBy] = useState<"rating" | "experience" | "price-asc" | "price-desc">("rating");
+  const [activeAstrologer, setActiveAstrologer] = useState<Astrologer>(ASTROLOGERS[0]);
+  const [isBookingOpen, setIsBookingOpen] = useState(false);
+  const [bookingMode, setBookingMode] = useState<"chat" | "audio">(initialType === "audio" ? "audio" : "chat");
+
+  const handleOpenBooking = (astro: Astrologer, mode: "chat" | "audio") => {
+    setActiveAstrologer(astro);
     setBookingMode(mode);
-    setIsModalOpen(true);
+    setIsBookingOpen(true);
   };
 
-  const clientReviews = [
-    {
-      name: "Rohit Malhotra",
-      city: "Mumbai",
-      rating: 5,
-      date: "2 days ago",
-      comment:
-        "Vinod Kumar Joshi ji predicted my job switch timeline accurately to the exact month. His recommended gemstone and Surya Arghya gave me immense peace.",
-    },
-    {
-      name: "Ananya Sen",
-      city: "Kolkata",
-      rating: 5,
-      date: "1 week ago",
-      comment:
-        "Very patient and wise. Cleared all my marriage compatibility concerns and explained the Manglik dosha remedies clearly without scaring me.",
-    },
-    {
-      name: "Dr. Vikram Joshi",
-      city: "New Delhi",
-      rating: 5,
-      date: "2 weeks ago",
-      comment:
-        "The voice consultation with detailed Kundli analysis was phenomenal. He explained the exact house transitions and dasha periods with deep clarity.",
-    },
-  ];
+  const filteredAstrologers = useMemo(() => {
+    return ASTROLOGERS.filter((astro) => {
+      const matchesSearch =
+        astro.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        astro.skills.some((s) => s.toLowerCase().includes(searchQuery.toLowerCase())) ||
+        astro.languages.some((l) => l.toLowerCase().includes(searchQuery.toLowerCase()));
+
+      const matchesCat =
+        selectedCategory === "All" ||
+        astro.categories.includes(selectedCategory) ||
+        astro.skills.some((s) => s.toLowerCase().includes(selectedCategory.toLowerCase()));
+
+      return matchesSearch && matchesCat;
+    }).sort((a, b) => {
+      if (sortBy === "rating") return b.rating - a.rating;
+      if (sortBy === "experience") return b.experienceYears - a.experienceYears;
+      if (sortBy === "price-asc") return a.chatRatePerMin - b.chatRatePerMin;
+      if (sortBy === "price-desc") return b.chatRatePerMin - a.chatRatePerMin;
+      return 0;
+    });
+  }, [searchQuery, selectedCategory, sortBy]);
 
   return (
-    <div className="min-h-screen py-10 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto space-y-10">
+    <div className="min-h-screen py-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-8">
+      
       {/* Header Banner */}
-      <div className="text-center max-w-2xl mx-auto">
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary/30 bg-primary/10 mb-3">
-          <Sparkles className="w-4 h-4 text-primary" />
-          <span className="text-xs font-semibold tracking-widest uppercase text-primary">
-            Official Vedic Consultation Portal
-          </span>
+      <div className="text-center max-w-3xl mx-auto">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-400 text-xs font-semibold mb-3">
+          <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
+          <span>1,240 Astrologers Online Now</span>
         </div>
-        <h1 className="font-serif text-3xl sm:text-5xl text-white mb-2">
-          Consult Vinod Kumar Joshi
+        <h1 className="font-serif text-3xl sm:text-5xl text-slate-900 dark:text-white font-bold">
+          Consult India&apos;s Top Astrologers
         </h1>
-        <p className="text-sm sm:text-base text-text-secondary leading-relaxed">
-          Vedic Jyotish & Kundli Specialist. 20+ Years of authentic Parashari & Jaimini astrology guidance.
+        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+          100% Private & Confidential sessions via Live Text Chat and HD Voice Call. First consultation free!
         </p>
       </div>
 
-      {/* Main Astrologer Profile Box */}
-      <div className="bg-surface/90 border border-primary/30 rounded-3xl p-6 sm:p-10 backdrop-blur-xl shadow-2xl">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          
-          {/* Profile Overview */}
-          <div className="lg:col-span-7 space-y-6">
-            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5">
-              <div className="relative">
-                <div className="w-20 h-20 rounded-2xl bg-primary/20 border-2 border-primary/50 flex items-center justify-center text-primary shadow-xl">
-                  <Sparkles className="w-10 h-10 text-accent" />
-                </div>
-                <span className="absolute -bottom-1 -right-1 flex items-center gap-1 bg-background border border-green-500/50 text-green-400 text-[10px] font-bold px-2 py-0.5 rounded-full shadow">
-                  <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-                  Available Now
-                </span>
-              </div>
-
-              <div>
-                <div className="flex items-center gap-2">
-                  <h2 className="font-serif text-2xl sm:text-3xl font-bold text-white">{astro.name}</h2>
-                  <ShieldCheck className="w-5 h-5 text-primary shrink-0" />
-                </div>
-                <p className="text-sm text-accent font-medium mt-0.5">{astro.title}</p>
-                <div className="flex items-center gap-2 mt-2 text-xs">
-                  <span className="flex items-center gap-1 text-accent font-bold">
-                    <Star className="w-4 h-4 fill-accent" />
-                    {astro.rating}
-                  </span>
-                  <span className="text-text-secondary">
-                    ({astro.reviewsCount.toLocaleString()} Verified Clients)
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            {/* Credential Cards */}
-            <div className="grid grid-cols-3 gap-2 sm:gap-3">
-              <div className="p-2.5 sm:p-3 bg-surface-elevated rounded-2xl border border-white/5 text-center">
-                <span className="text-[9px] sm:text-[10px] text-text-secondary uppercase tracking-wider block">Experience</span>
-                <span className="text-xs sm:text-sm font-bold text-white mt-0.5 block">{astro.experienceYears}+ Years</span>
-              </div>
-              <div className="p-2.5 sm:p-3 bg-surface-elevated rounded-2xl border border-white/5 text-center">
-                <span className="text-[9px] sm:text-[10px] text-text-secondary uppercase tracking-wider block">Orders</span>
-                <span className="text-xs sm:text-sm font-bold text-accent mt-0.5 block">{astro.ordersCompleted.toLocaleString()}+</span>
-              </div>
-              <div className="p-2.5 sm:p-3 bg-surface-elevated rounded-2xl border border-white/5 text-center">
-                <span className="text-[9px] sm:text-[10px] text-text-secondary uppercase tracking-wider block">Honor</span>
-                <span className="text-xs sm:text-sm font-bold text-white mt-0.5 block truncate">Gold Medalist</span>
-              </div>
-            </div>
-
-            {/* About & Philosophy */}
-            <div className="space-y-2">
-              <h3 className="font-serif text-lg text-white">About & Spiritual Lineage</h3>
-              <p className="text-xs sm:text-sm text-text-secondary leading-relaxed">
-                {astro.bio}
-              </p>
-            </div>
-
-            {/* Specialities */}
-            <div className="space-y-2">
-              <h3 className="font-serif text-lg text-white">Core Consultations Offered</h3>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                {astro.specialities.map((item) => (
-                  <div key={item} className="flex items-center gap-2 text-xs text-white/90 p-2.5 bg-surface-elevated rounded-xl border border-white/5">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-primary shrink-0" />
-                    <span>{item}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
+      {/* Search and Filters Bar with High-Standard Layout */}
+      <div className="p-4 sm:p-6 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+        <div className="flex flex-col md:flex-row gap-3">
+          {/* Search Input */}
+          <div className="relative flex-1">
+            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 shrink-0 pointer-events-none" />
+            <input
+              type="text"
+              placeholder="Search by astrologer name, language (Hindi, English), or skill (Vedic, Tarot)..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="w-full h-11 pl-10 pr-4 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-2xl text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 text-xs sm:text-sm focus:outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-400/20 transition-all shadow-inner"
+            />
           </div>
 
-          {/* Right Action Panel */}
-          <div className="lg:col-span-5 bg-surface-elevated/90 border border-primary/20 rounded-3xl p-6 sm:p-7 space-y-4">
-            <h3 className="font-serif text-xl text-white">Book Your Session</h3>
-            <p className="text-xs text-text-secondary">
-              Connect instantly or schedule a confirmed appointment slot.
-            </p>
-
-            <div className="space-y-3">
-              {/* Chat Button */}
-              <button
-                onClick={() => handleOpenBooking("chat")}
-                className="w-full p-4 rounded-2xl bg-surface border border-white/10 hover:border-primary/50 transition-all flex items-center justify-between text-left group"
-              >
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-primary/20 text-primary flex items-center justify-center shrink-0">
-                    <MessageSquare className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <h4 className="text-sm font-bold text-white group-hover:text-primary transition-colors">
-                      Live Chat Session
-                    </h4>
-                    <span className="text-[11px] text-text-secondary">Real-time messaging & Kundli analysis</span>
-                  </div>
-                </div>
-                <div className="text-right shrink-0">
-                  <span className="text-xs font-bold text-emerald-400 px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20">Free</span>
-                  <span className="block text-[10px] text-primary mt-1">Chat Now →</span>
-                </div>
-              </button>
-
-              {/* Call Button */}
-              <button
-                onClick={() => handleOpenBooking("audio")}
-                className="w-full p-4 rounded-2xl bg-surface border border-white/10 hover:border-primary/50 transition-all flex items-center justify-between text-left group"
-              >
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-primary/20 text-primary flex items-center justify-center shrink-0">
-                    <Phone className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <h4 className="text-sm font-bold text-white group-hover:text-primary transition-colors">
-                      Audio Voice Call
-                    </h4>
-                    <span className="text-[11px] text-text-secondary">Direct 1-on-1 private voice line</span>
-                  </div>
-                </div>
-                <div className="text-right shrink-0">
-                  <span className="text-xs font-bold text-emerald-400 px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20">Free</span>
-                  <span className="block text-[10px] text-primary mt-1">Call Now →</span>
-                </div>
-              </button>
-            </div>
-
-            <div className="pt-2 border-t border-white/10">
-              <button
-                onClick={() => handleOpenBooking("chat")}
-                className="w-full py-3 bg-surface hover:bg-surface-elevated border border-white/10 text-white rounded-xl text-xs font-semibold transition-colors flex items-center justify-center gap-2"
-              >
-                <Calendar className="w-4 h-4 text-accent" />
-                <span>Schedule for Later Date & Time</span>
-              </button>
-            </div>
+          {/* Sort By Dropdown */}
+          <div className="flex items-center gap-2 shrink-0">
+            <span className="text-xs text-slate-600 dark:text-slate-400 font-medium whitespace-nowrap">Sort by:</span>
+            <select
+              value={sortBy}
+              onChange={(e) => setSortBy(e.target.value as any)}
+              className="h-11 px-3.5 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-2xl text-slate-800 dark:text-white text-xs focus:outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-400/20 transition-all cursor-pointer font-medium"
+            >
+              <option value="rating" className="bg-white dark:bg-slate-800 text-slate-900 dark:text-white">Highest Rated</option>
+              <option value="experience" className="bg-white dark:bg-slate-800 text-slate-900 dark:text-white">Most Experienced</option>
+              <option value="price-asc" className="bg-white dark:bg-slate-800 text-slate-900 dark:text-white">Price: Low to High</option>
+              <option value="price-desc" className="bg-white dark:bg-slate-800 text-slate-900 dark:text-white">Price: High to Low</option>
+            </select>
           </div>
-
         </div>
-      </div>
 
-      {/* Verified Client Reviews */}
-      <div className="space-y-4">
-        <h3 className="font-serif text-2xl text-white">Client Reviews & Experiences</h3>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {clientReviews.map((rev, idx) => (
-            <div key={idx} className="p-5 bg-surface/80 rounded-2xl border border-white/10 space-y-2.5">
-              <div className="flex items-center justify-between">
-                <div>
-                  <h4 className="text-sm font-bold text-white">{rev.name}</h4>
-                  <span className="text-[10px] text-text-secondary">{rev.city} • {rev.date}</span>
-                </div>
-                <div className="flex gap-0.5 text-accent">
-                  {Array.from({ length: rev.rating }).map((_, i) => (
-                    <Star key={i} className="w-3.5 h-3.5 fill-accent" />
-                  ))}
-                </div>
-              </div>
-              <p className="text-xs text-text-secondary leading-relaxed">{rev.comment}</p>
-            </div>
+        {/* Category Scrollable Badges */}
+        <div className="flex gap-2 overflow-x-auto pb-1.5 scrollbar-none">
+          <button
+            onClick={() => setSelectedCategory("All")}
+            className={`h-8 sm:h-9 px-4 rounded-full text-xs font-bold whitespace-nowrap transition-all inline-flex items-center justify-center cursor-pointer active:scale-95 shrink-0 ${
+              selectedCategory === "All"
+                ? "bg-amber-400 text-slate-950 shadow-sm"
+                : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-slate-700"
+            }`}
+          >
+            All
+          </button>
+          {CATEGORIES.map((cat) => (
+            <button
+              key={cat}
+              onClick={() => setSelectedCategory(cat)}
+              className={`h-8 sm:h-9 px-4 rounded-full text-xs font-semibold whitespace-nowrap transition-all inline-flex items-center justify-center cursor-pointer active:scale-95 shrink-0 ${
+                selectedCategory === cat
+                  ? "bg-amber-400 text-slate-950 shadow-sm"
+                  : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-slate-700"
+              }`}
+            >
+              {cat}
+            </button>
           ))}
         </div>
       </div>
 
+      {/* Astrologers Cards Grid with Baseline Aligned Buttons */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+        {filteredAstrologers.map((astro) => (
+          <div
+            key={astro.id}
+            className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-amber-400 dark:hover:border-amber-400 rounded-3xl p-5 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group hover:-translate-y-1 h-full"
+          >
+            <div className="flex-1 flex flex-col">
+              {/* Badge & Status */}
+              <div className="flex items-center justify-between mb-3.5">
+                <span
+                  className={`text-[10px] font-bold px-2 py-0.5 rounded-md uppercase tracking-wider ${
+                    astro.badge === "Celebrity"
+                      ? "bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800"
+                      : astro.badge === "Top Choice"
+                      ? "bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800"
+                      : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700"
+                  }`}
+                >
+                  {astro.badge || "Verified"}
+                </span>
+
+                <span className="flex items-center gap-1.5 text-[10px] text-emerald-700 dark:text-emerald-400 font-semibold bg-emerald-50 dark:bg-emerald-950/40 px-2.5 py-0.5 rounded-full border border-emerald-200 dark:border-emerald-800">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse shrink-0" />
+                  Online
+                </span>
+              </div>
+
+              {/* Avatar and Info */}
+              <div className="flex items-start gap-3.5 mb-3.5">
+                <div className="relative shrink-0">
+                  <img
+                    src={astro.avatar}
+                    alt={astro.name}
+                    className="w-16 h-16 rounded-2xl object-cover border-2 border-amber-400/50 group-hover:border-amber-400 transition-colors shadow-md"
+                  />
+                  <div className="absolute -bottom-1 -right-1 bg-white dark:bg-slate-900 border border-amber-400/50 rounded-full p-0.5 shadow-sm">
+                    <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+                  </div>
+                </div>
+
+                <div className="flex-1 min-w-0">
+                  <h3 className="font-serif text-lg font-bold text-slate-900 dark:text-white group-hover:text-amber-600 transition-colors truncate">
+                    {astro.name}
+                  </h3>
+                  <p className="text-[11px] text-slate-600 dark:text-slate-300 truncate mt-0.5">{astro.skills.slice(0, 2).join(", ")}</p>
+                  <p className="text-[10px] text-slate-500 dark:text-slate-400 truncate mt-0.5">{astro.languages.join(", ")}</p>
+                  <p className="text-[10px] text-amber-700 dark:text-amber-400 font-semibold mt-0.5">{astro.experienceYears} yrs exp</p>
+                </div>
+              </div>
+
+              {/* Rating & Orders */}
+              <div className="flex items-center justify-between py-2 px-3 bg-slate-50 dark:bg-slate-800/80 rounded-xl border border-slate-100 dark:border-slate-700/60 text-xs mb-3">
+                <span className="flex items-center gap-1 font-bold text-amber-600 dark:text-amber-400">
+                  <Star className="w-3.5 h-3.5 fill-amber-500 text-amber-500" />
+                  {astro.rating}
+                </span>
+                <span className="text-[10px] text-slate-500 dark:text-slate-400">
+                  {astro.reviewsCount.toLocaleString()}+ orders
+                </span>
+              </div>
+
+              {/* Rate */}
+              <div className="flex items-center justify-between text-xs mb-4">
+                <span className="text-slate-600 dark:text-slate-400">Rate:</span>
+                <div className="text-right">
+                  <span className="font-bold text-slate-900 dark:text-white text-sm">₹{astro.chatRatePerMin}/min</span>
+                  <span className="block text-[9px] text-emerald-600 dark:text-emerald-400 font-bold uppercase">First Chat Free</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Actions: Baseline Aligned */}
+            <div className="grid grid-cols-2 gap-2 pt-3 border-t border-slate-100 dark:border-slate-800 mt-auto">
+              <button
+                onClick={() => handleOpenBooking(astro, "chat")}
+                className="h-10 px-3 bg-amber-400 hover:bg-amber-300 active:scale-[0.98] text-slate-950 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 shadow-sm cursor-pointer"
+              >
+                <MessageSquare className="w-3.5 h-3.5 text-slate-950 shrink-0" />
+                <span>Chat</span>
+              </button>
+
+              <button
+                onClick={() => handleOpenBooking(astro, "audio")}
+                className="h-10 px-3 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 active:scale-[0.98] border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+              >
+                <Phone className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 shrink-0" />
+                <span>Call</span>
+              </button>
+            </div>
+          </div>
+        ))}
+      </div>
+
       {/* Booking Modal */}
       <BookingModal
-        astrologer={astro}
-        isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
+        astrologer={activeAstrologer}
+        isOpen={isBookingOpen}
+        onClose={() => setIsBookingOpen(false)}
         defaultMode={bookingMode}
       />
     </div>
+  );
+}
+
+export default function AstrologersDirectoryPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen flex items-center justify-center text-accent">Loading Astrologers...</div>}>
+      <AstrologersDirectoryContent />
+    </Suspense>
   );
 }

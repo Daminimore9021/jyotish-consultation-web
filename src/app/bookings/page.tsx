@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { Calendar, Clock, MessageSquare, Phone, Sparkles, CheckCircle2, ArrowRight, XCircle, AlertCircle } from "lucide-react";
+import { Calendar, Clock, MessageSquare, Phone, Sun, Compass, User, CheckCircle2, ArrowRight, XCircle, AlertCircle } from "lucide-react";
 import { useAuth, BookingItem } from "@/context/AuthContext";
 
 export default function BookingsPage() {
@@ -13,14 +13,14 @@ export default function BookingsPage() {
   if (!user) {
     return (
       <div className="min-h-[70vh] flex flex-col items-center justify-center p-6 text-center">
-        <Sparkles className="w-12 h-12 text-primary mb-4" />
+        <Calendar className="w-12 h-12 text-primary mb-4" />
         <h2 className="font-serif text-3xl text-white mb-2">Sign in to view your Bookings</h2>
         <p className="text-text-secondary text-sm max-w-md mb-6">
           Access all your upcoming and past astrologer consultations, chat records, and notes.
         </p>
         <button
           onClick={() => openAuthModal("login")}
-          className="px-8 py-3 bg-gradient-to-r from-primary to-accent text-white font-medium rounded-xl text-sm shadow-lg shadow-primary/20"
+          className="h-11 px-8 inline-flex items-center justify-center bg-gradient-to-r from-primary to-accent text-white font-bold rounded-xl text-sm shadow-lg shadow-primary/20 hover:opacity-95 transition-all"
         >
           Log In Now
         </button>
@@ -55,9 +55,9 @@ export default function BookingsPage() {
 
         <Link
           href="/astrologers"
-          className="px-5 py-2.5 bg-gradient-to-r from-primary to-accent text-white rounded-xl text-xs font-semibold shadow-md shadow-primary/20 hover:opacity-95 transition-opacity inline-flex items-center gap-1.5 self-start sm:self-auto"
+          className="h-10 px-5 bg-gradient-to-r from-primary to-accent text-white rounded-xl text-xs font-semibold shadow-md shadow-primary/20 hover:opacity-95 transition-opacity inline-flex items-center justify-center gap-1.5 self-start sm:self-auto"
         >
-          <Sparkles className="w-3.5 h-3.5" />
+          <Compass className="w-3.5 h-3.5" />
           <span>Book New Astrologer</span>
         </Link>
       </div>
@@ -68,7 +68,7 @@ export default function BookingsPage() {
           <button
             key={tab}
             onClick={() => setFilter(tab)}
-            className={`px-4 py-2 rounded-xl text-xs font-medium transition-colors border ${
+            className={`h-9 px-4 inline-flex items-center justify-center rounded-xl text-xs font-semibold transition-colors border ${
               filter === tab
                 ? "bg-primary text-white border-primary shadow"
                 : "bg-surface text-text-secondary border-white/10 hover:border-white/20 hover:text-white"
@@ -109,8 +109,12 @@ export default function BookingsPage() {
                 className="p-6 bg-surface/90 border border-primary/20 rounded-3xl backdrop-blur-xl shadow-lg flex flex-col md:flex-row md:items-center justify-between gap-6"
               >
                 <div className="flex items-start sm:items-center gap-4">
-                  <div className="w-12 h-12 rounded-2xl bg-primary/20 border border-primary/40 flex items-center justify-center text-primary shrink-0">
-                    <Sparkles className="w-6 h-6 text-accent" />
+                  <div className="w-12 h-12 rounded-2xl overflow-hidden border border-primary/40 flex items-center justify-center text-primary shrink-0 bg-primary/10">
+                    {b.astrologer.avatar ? (
+                      <img src={b.astrologer.avatar} alt={b.astrologer.name} className="w-full h-full object-cover" />
+                    ) : (
+                      <User className="w-6 h-6 text-accent" />
+                    )}
                   </div>
                   <div>
                     <div className="flex flex-wrap items-center gap-2 mb-1">
@@ -173,7 +177,7 @@ export default function BookingsPage() {
                   {isJoinable && (
                     <Link
                       href={`/consultation/${b.id}?type=${b.type}`}
-                      className="px-5 py-2.5 bg-gradient-to-r from-primary to-accent text-white font-semibold rounded-xl text-xs shadow-md shadow-primary/20 hover:opacity-95 transition-opacity flex items-center justify-center gap-1.5"
+                      className="h-10 px-5 inline-flex items-center justify-center bg-gradient-to-r from-primary to-accent text-white font-semibold rounded-xl text-xs shadow-md shadow-primary/20 hover:opacity-95 transition-opacity gap-1.5"
                     >
                       <span>Join Room Now</span>
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -184,7 +188,7 @@ export default function BookingsPage() {
                     <button
                       type="button"
                       onClick={() => handleCancelBooking(b)}
-                      className="px-3 py-2 bg-surface hover:bg-red-500/20 text-red-400 border border-red-500/20 rounded-xl text-xs transition-colors"
+                      className="h-10 px-4 inline-flex items-center justify-center bg-surface hover:bg-red-500/20 text-red-400 border border-red-500/20 rounded-xl text-xs transition-colors"
                     >
                       Cancel Appointment
                     </button>
@@ -193,7 +197,7 @@ export default function BookingsPage() {
                   {b.status === "Completed" && (
                     <Link
                       href={`/consultation/${b.id}?type=${b.type}`}
-                      className="px-4 py-2 bg-surface hover:bg-surface-elevated text-white border border-white/10 rounded-xl text-xs transition-colors flex items-center justify-center gap-1"
+                      className="h-10 px-4 inline-flex items-center justify-center bg-surface hover:bg-surface-elevated text-white border border-white/10 rounded-xl text-xs transition-colors gap-1"
                     >
                       View Notes & Remedies
                     </Link>

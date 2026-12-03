@@ -2,7 +2,7 @@
 
 import React from "react";
 import { KundliData } from "@/lib/kundliCalculator";
-import { AlertTriangle, CheckCircle, Shield, Sparkles, Flame, Moon, Compass } from "lucide-react";
+import { AlertTriangle, CheckCircle, Shield, Flame, Moon, Compass } from "lucide-react";
 
 interface DoshaReportProps {
   kundli: KundliData;
