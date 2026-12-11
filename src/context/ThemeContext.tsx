@@ -14,18 +14,6 @@ const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setThemeState] = useState<ThemeMode>("light");
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-    const savedTheme = localStorage.getItem("app_theme") as ThemeMode | null;
-    if (savedTheme === "dark" || savedTheme === "light") {
-      setThemeState(savedTheme);
-      applyTheme(savedTheme);
-    } else {
-      applyTheme("light");
-    }
-  }, []);
 
   const applyTheme = (mode: ThemeMode) => {
     const root = document.documentElement;
@@ -38,19 +26,32 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
+  useEffect(() => {
+    try {
+      const savedTheme = localStorage.getItem("app_theme") as ThemeMode | null;
+      if (savedTheme === "dark" || savedTheme === "light") {
+        setThemeState(savedTheme);
+        applyTheme(savedTheme);
+      } else {
+        applyTheme("light");
+      }
+    } catch {
+      applyTheme("light");
+    }
+  }, []);
+
   const setTheme = (mode: ThemeMode) => {
     setThemeState(mode);
     applyTheme(mode);
     try {
       localStorage.setItem("app_theme", mode);
     } catch {
-      // Ignore localStorage errors
+      // Ignore storage errors
     }
   };
 
   const toggleTheme = () => {
-    const nextTheme: ThemeMode = theme === "light" ? "dark" : "light";
-    setTheme(nextTheme);
+    setTheme(theme === "light" ? "dark" : "light");
   };
 
   return (

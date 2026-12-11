@@ -1,18 +1,15 @@
-import React from 'react';
+import React from "react";
 
-export const AstroLogo = ({ className = "w-8 h-8" }: { className?: string }) => (
-  <svg className={className} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <circle cx="12" cy="12" r="10" fill="url(#paint0_linear)" fillOpacity="0.15" stroke="url(#paint0_linear)" strokeWidth="1.2"/>
-    <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" fill="url(#paint0_linear)" fillOpacity="0.9"/>
-    <path d="M16 12C16 14.2091 14.2091 16 12 16C9.79086 16 8 14.2091 8 12C8 9.79086 9.79086 8 12 8C14.2091 8 16 9.79086 16 12Z" fill="#060816"/>
-    <path d="M14 9L18 5M10 9L6 5M14 15L18 19M10 15L6 19M12 7V3M12 17V21M17 12H21M7 12H3" stroke="url(#paint0_linear)" strokeWidth="2" strokeLinecap="round"/>
-    <circle cx="12" cy="12" r="2.5" fill="#FBBF24" />
-    <defs>
-      <linearGradient id="paint0_linear" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
-        <stop stopColor="#F59E0B"/>
-        <stop offset="0.5" stopColor="#FBBF24"/>
-        <stop offset="1" stopColor="#D97706"/>
-      </linearGradient>
-    </defs>
+export const AstroLogo = ({ className = "w-9 h-9" }: { className?: string }) => (
+  <svg className={className} viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect width="36" height="36" rx="10" fill="#f7ee7a" />
+    <circle cx="18" cy="18" r="8.5" stroke="#1a1208" strokeWidth="1.6" />
+    <circle cx="18" cy="18" r="3.2" fill="#c97812" />
+    <path
+      d="M18 5.5V8M18 28V30.5M30.5 18H28M8 18H5.5M26.8 9.2L25.1 10.9M10.9 25.1L9.2 26.8M26.8 26.8L25.1 25.1M10.9 10.9L9.2 9.2"
+      stroke="#1a1208"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+    />
   </svg>
 );

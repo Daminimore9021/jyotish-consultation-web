@@ -1,45 +1,56 @@
 "use client";
 
-import { Search, Bell, Menu } from "lucide-react";
+import Link from "next/link";
+import { Bell, Shield, Menu } from "lucide-react";
+import { useAuth } from "@/context/AuthContext";
 
-export default function AdminHeader() {
+export default function AdminHeader({ onOpenMobileMenu }: { onOpenMobileMenu?: () => void }) {
+  const { astrologer } = useAuth();
+
   return (
-    <header className="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-6 sticky top-0 z-40 text-slate-800">
-      
-      <div className="flex items-center gap-4 flex-1">
-        <button className="lg:hidden text-slate-500 hover:text-slate-800">
-          <Menu className="w-5 h-5" />
-        </button>
-        
-        <div className="relative max-w-md w-full hidden md:block">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
-          <input 
-            type="text" 
-            placeholder="Search users, astrologers, consultations..." 
-            className="w-full bg-slate-100 border-none rounded-lg pl-9 pr-4 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 transition-all placeholder:text-slate-400"
+    <header className="h-16 bg-[var(--card)] border-b border-[var(--line)] flex items-center justify-between px-4 sm:px-6 sticky top-0 z-30 text-[var(--ink)] gap-3">
+      <div className="flex items-center gap-2.5 min-w-0">
+        {onOpenMobileMenu && (
+          <button
+            type="button"
+            onClick={onOpenMobileMenu}
+            className="md:hidden w-9 h-9 rounded-full bg-[var(--surface-alt)] border border-[var(--line)] flex items-center justify-center text-[var(--ink)] shrink-0 cursor-pointer"
+            aria-label="Open Admin Menu"
+          >
+            <Menu className="w-4 h-4" />
+          </button>
+        )}
+
+        <span className="astro-pill text-[12px] font-utility font-medium bg-[var(--surface-alt)] inline-flex items-center gap-2 truncate">
+          <span
+            className={`w-2 h-2 rounded-full shrink-0 ${
+              astrologer.availability === "online"
+                ? "bg-[#2cb459]"
+                : astrologer.availability === "offline"
+                ? "bg-[#8b7358]"
+                : "bg-[#c97812]"
+            }`}
           />
-        </div>
+          <span className="truncate">
+            {astrologer.name}: <strong className="capitalize">{astrologer.availability}</strong>
+          </span>
+        </span>
       </div>
 
-      <div className="flex items-center gap-4">
-        {/* Environment Badge */}
-        <div className="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-50 border border-emerald-100 text-emerald-700 text-xs font-medium">
-          <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-          Production
-        </div>
-
-        <div className="h-6 w-px bg-slate-200 mx-2 hidden sm:block" />
-
-        <button className="relative w-9 h-9 rounded-full bg-slate-100 flex items-center justify-center text-slate-600 hover:text-slate-900 transition-colors">
+      <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+        <Link
+          href="/admin/consultations"
+          className="w-9 h-9 rounded-full bg-[var(--surface-alt)] border border-[var(--line)] flex items-center justify-center text-[var(--ink)] hover:bg-[#f7ee7a]"
+          aria-label="Admin notifications and tickets"
+        >
           <Bell className="w-4 h-4" />
-          <span className="absolute top-2 right-2.5 w-2 h-2 rounded-full bg-red-500 ring-2 ring-white" />
-        </button>
+        </Link>
 
-        <button className="w-9 h-9 rounded-full bg-slate-800 flex items-center justify-center border border-slate-200 overflow-hidden ml-2">
-          <img src="https://api.dicebear.com/7.x/notionists/svg?seed=Admin" alt="Admin" className="w-full h-full" />
-        </button>
+        <div className="astro-pill hidden sm:inline-flex items-center gap-2 !py-1.5 !px-3 text-[13px] font-medium">
+          <Shield className="w-4 h-4 text-[var(--accent-saffron)]" />
+          <span>Super Admin</span>
+        </div>
       </div>
-
     </header>
   );
 }

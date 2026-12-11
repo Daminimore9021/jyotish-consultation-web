@@ -1,117 +1,87 @@
 import React from "react";
 import Link from "next/link";
-import { Sun, ShieldCheck, Heart, Award, Users, Phone, ArrowRight } from "lucide-react";
+import { ShieldCheck, Heart, Lock, MessageSquare, ArrowRight } from "lucide-react";
 import PageHero from "@/components/layout/PageHero";
+import { MAIN_ASTROLOGER } from "@/data/astrologyData";
 
 export default function AboutPage() {
   return (
-    <main className="flex-1 min-h-screen bg-slate-50 text-slate-900 pb-20">
+    <main className="flex-1 bg-[var(--surface-alt)] pb-20">
       <PageHero
         title="About Jai Satyguru Jyotish"
-        subtitle="Empowering millions worldwide with authentic Vedic astrology, Janam Kundli analysis, and compassionate spiritual guidance under Vinod Kumar Joshi."
+        subtitle="A dedicated one-to-one Vedic astrology consultation platform centered around Chief Jyotish Vinod Kumar Joshi."
+        badge="Our Mission"
       />
 
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 space-y-16">
-        
-        {/* Founder & Mission Section */}
-        <div className="bg-white border border-slate-200 rounded-3xl p-8 sm:p-12 shadow-md grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-          <div className="md:col-span-5 flex justify-center">
-            <div className="relative">
-              <img
-                src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=500"
-                alt="Vinod Kumar Joshi"
-                className="w-64 h-72 sm:w-72 sm:h-80 rounded-2xl object-cover shadow-xl border-4 border-amber-300"
-              />
-              <div className="absolute -bottom-3 -right-3 bg-amber-400 text-slate-950 px-3.5 py-1.5 rounded-xl font-bold text-xs shadow-md">
-                20+ Years Vedic Legacy
-              </div>
-            </div>
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-10 pt-12 space-y-14">
+        {/* Main Astrologer & Mission */}
+        <div className="astro-card grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+          <div className="md:col-span-4 flex justify-center">
+            <img
+              src={MAIN_ASTROLOGER.avatar}
+              alt={MAIN_ASTROLOGER.name}
+              className="w-64 h-72 rounded-2xl object-cover border border-[var(--line)]"
+            />
           </div>
 
-          <div className="md:col-span-7 space-y-4">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">
-              <Sun className="w-3.5 h-3.5 text-amber-600" />
-              <span>Founded on Vedic Truth</span>
-            </div>
-
-            <h2 className="font-serif text-2xl sm:text-4xl font-bold text-slate-900 leading-tight">
-              Guidance grounded in pure science, empathy, and cosmic precision.
+          <div className="md:col-span-8 space-y-4">
+            <span className="astro-pill inline-block text-[12px] font-utility font-medium bg-[var(--surface-alt)]">
+              {MAIN_ASTROLOGER.experienceYears}+ Years of Classical Vedic Guidance
+            </span>
+            <h2 className="text-[30px] sm:text-[34px] leading-[41px] font-medium text-[var(--ink)]">
+              Personal astrology grounded in trust, clarity, and calm counsel.
             </h2>
-
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              <strong>Jai Satyguru Jyotish</strong> was established by <strong>Vinod Kumar Joshi</strong> to strip away blind superstition from traditional astrology and restore Vedic Jyotish to its noble origin: a divine lantern of cosmic clarity.
+            <p className="text-[15px] leading-[24px] text-[var(--ink-muted)]">
+              <strong>Jai Satyguru Jyotish</strong> is purposefully built around a single dedicated Vedic scholar — <strong>{MAIN_ASTROLOGER.name}</strong> — so seekers never have to navigate crowded marketplaces or confusing pricing tiers.
             </p>
-
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              With classical roots in Parashari, Jaimini, and Lal Kitab traditions, our platform brings together top certified astrologers from Varanasi, Ujjain, Haridwar, and South India directly to your smartphone 24×7.
+            <p className="text-[15px] leading-[24px] text-[var(--ink-muted)]">
+              All consultations take place one-to-one via private Text Chat or direct Audio Call, with zero per-minute charges, zero wallet recharges, and strict respect for your birth data privacy.
             </p>
-
-            <div className="pt-2 flex flex-wrap gap-3">
-              <Link
-                href="/astrologers?type=chat"
-                className="h-11 px-6 inline-flex items-center justify-center bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold rounded-xl text-xs shadow transition-all gap-2"
-              >
-                <span>Talk with Vinod Kumar Joshi</span>
+            <div className="pt-2">
+              <Link href="/astrologer" className="btn-primary !min-h-[46px] !py-2.5">
+                <span>View Astrologer Profile</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
           </div>
         </div>
 
-        {/* 4 Pillars of Integrity */}
-        <div className="space-y-6">
-          <div className="text-center max-w-2xl mx-auto">
-            <span className="text-xs uppercase tracking-widest text-amber-700 font-bold block mb-1">
-              Our Principles
-            </span>
-            <h3 className="font-serif text-2xl sm:text-3xl font-bold text-slate-900">
-              Why seekers choose Jai Satyguru Jyotish
-            </h3>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div className="p-6 bg-white border border-slate-200 rounded-3xl shadow-sm hover:shadow-md transition-all space-y-2">
-              <div className="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center mb-4">
-                <ShieldCheck className="w-6 h-6" />
+        {/* 4 Principles */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {[
+            {
+              icon: ShieldCheck,
+              title: "Single Verified Scholar",
+              desc: "Consistent Vedic interpretation from one experienced Jyotish across every follow-up.",
+            },
+            {
+              icon: Heart,
+              title: "No Fear Tactics",
+              desc: "Grounded, constructive remedies focused on clarity and peace of mind.",
+            },
+            {
+              icon: Lock,
+              title: "100% Private",
+              desc: "Your birth chart details, chat transcripts, and call records stay strictly confidential.",
+            },
+            {
+              icon: MessageSquare,
+              title: "Zero Billing Model",
+              desc: "No wallets, recharge offers, or per-minute deductions — just focused guidance.",
+            },
+          ].map((item) => {
+            const Icon = item.icon;
+            return (
+              <div key={item.title} className="astro-card space-y-3">
+                <div className="icon-chip">
+                  <Icon className="w-5 h-5" />
+                </div>
+                <h3 className="text-[18px] font-medium text-[var(--ink)]">{item.title}</h3>
+                <p className="text-[14px] text-[var(--ink-muted)] leading-relaxed">{item.desc}</p>
               </div>
-              <h4 className="font-serif text-base font-bold text-slate-900">4-Step Verification</h4>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                Every astrologer undergoes qualification checks, panel viva, test case audits, and a 30-day monitored probation.
-              </p>
-            </div>
-
-            <div className="p-6 bg-white border border-slate-200 rounded-3xl shadow-sm hover:shadow-md transition-all space-y-2">
-              <div className="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center mb-4">
-                <Heart className="w-6 h-6" />
-              </div>
-              <h4 className="font-serif text-base font-bold text-slate-900">Empathetic Counsel</h4>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                Zero fear tactics. We focus on constructive, actionable remedies and mental clarity to help you overcome life blocks.
-              </p>
-            </div>
-
-            <div className="p-6 bg-white border border-slate-200 rounded-3xl shadow-sm hover:shadow-md transition-all space-y-2">
-              <div className="w-12 h-12 rounded-2xl bg-sky-100 text-sky-700 flex items-center justify-center mb-4">
-                <Award className="w-6 h-6" />
-              </div>
-              <h4 className="font-serif text-base font-bold text-slate-900">100% Privacy</h4>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                256-bit encrypted chat and audio calling. Your birth data and personal discussions remain strictly confidential.
-              </p>
-            </div>
-
-            <div className="p-6 bg-white border border-slate-200 rounded-3xl shadow-sm hover:shadow-md transition-all space-y-2">
-              <div className="w-12 h-12 rounded-2xl bg-rose-100 text-rose-700 flex items-center justify-center mb-4">
-                <Users className="w-6 h-6" />
-              </div>
-              <h4 className="font-serif text-base font-bold text-slate-900">Fair Pricing</h4>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                First chat is complimentary. Transparent per-minute billing with no hidden fees and easy wallet recharges.
-              </p>
-            </div>
-          </div>
+            );
+          })}
         </div>
-
       </div>
     </main>
   );

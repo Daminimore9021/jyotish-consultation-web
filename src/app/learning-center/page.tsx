@@ -20,7 +20,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import BookingModal from "@/components/booking/BookingModal";
-import { ASTROLOGERS } from "@/data/astrologyData";
+import { MAIN_ASTROLOGER } from "@/data/astrologyData";
 
 interface BlogPostItem {
   id: string;
@@ -614,7 +614,7 @@ export default function LearningCenterPage() {
 
       {/* Booking Modal */}
       <BookingModal
-        astrologer={ASTROLOGERS[0]}
+        astrologer={MAIN_ASTROLOGER}
         isOpen={isBookingOpen}
         onClose={() => setIsBookingOpen(false)}
         defaultMode="chat"

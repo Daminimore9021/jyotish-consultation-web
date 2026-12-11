@@ -41,47 +41,50 @@ export default function KundliChart({ kundli }: KundliChartProps) {
   const planetsInSelected = getHousePlanets(selectedHouse);
 
   return (
-    <div className="bg-surface/90 border border-primary/20 rounded-3xl p-6 lg:p-8 backdrop-blur-xl shadow-[0_8px_32px_rgba(0,0,0,0.4)]">
+    <div className="astro-card">
       {/* Header Controls */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6 pb-5 border-b border-white/10">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6 pb-5 border-b border-[var(--line)]">
         <div>
           <div className="flex items-center gap-2">
-            <Compass className="w-4 h-4 text-primary" />
-            <span className="text-xs font-semibold tracking-widest uppercase text-primary">
+            <Compass className="w-4 h-4 text-[var(--accent-saffron)]" />
+            <span className="font-utility text-[12px] font-semibold tracking-wider uppercase text-[var(--accent-saffron)]">
               Vedic Kundli Chakra
             </span>
           </div>
-          <h3 className="font-serif text-2xl text-white mt-1">North Indian Birth Chart</h3>
+          <h3 className="text-[22px] font-medium text-[var(--ink)] mt-1">North Indian Birth Chart</h3>
         </div>
 
         {/* Chart View Toggles */}
-        <div className="flex w-full sm:w-auto overflow-x-auto bg-surface-elevated p-1 rounded-xl border border-white/10 text-xs scrollbar-none">
+        <div className="flex w-full sm:w-auto overflow-x-auto bg-[var(--surface-alt)] p-1 rounded-full border border-[var(--line)] text-[12px]">
           <button
+            type="button"
             onClick={() => setChartType("lagna")}
-            className={`flex-1 sm:flex-initial px-3 py-1.5 rounded-lg font-medium whitespace-nowrap transition-colors ${
+            className={`flex-1 sm:flex-initial px-3.5 py-1.5 rounded-full font-semibold whitespace-nowrap transition-colors cursor-pointer ${
               chartType === "lagna"
-                ? "bg-primary text-white shadow"
-                : "text-text-secondary hover:text-white"
+                ? "bg-[#f7ee7a] text-[#1a1208]"
+                : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
             }`}
           >
             Lagna (D-1)
           </button>
           <button
+            type="button"
             onClick={() => setChartType("navamsha")}
-            className={`flex-1 sm:flex-initial px-3 py-1.5 rounded-lg font-medium whitespace-nowrap transition-colors ${
+            className={`flex-1 sm:flex-initial px-3.5 py-1.5 rounded-full font-semibold whitespace-nowrap transition-colors cursor-pointer ${
               chartType === "navamsha"
-                ? "bg-primary text-white shadow"
-                : "text-text-secondary hover:text-white"
+                ? "bg-[#f7ee7a] text-[#1a1208]"
+                : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
             }`}
           >
             Navamsha (D-9)
           </button>
           <button
+            type="button"
             onClick={() => setChartType("chandra")}
-            className={`flex-1 sm:flex-initial px-3 py-1.5 rounded-lg font-medium whitespace-nowrap transition-colors ${
+            className={`flex-1 sm:flex-initial px-3.5 py-1.5 rounded-full font-semibold whitespace-nowrap transition-colors cursor-pointer ${
               chartType === "chandra"
-                ? "bg-primary text-white shadow"
-                : "text-text-secondary hover:text-white"
+                ? "bg-[#f7ee7a] text-[#1a1208]"
+                : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
             }`}
           >
             Moon (Chandra)
@@ -342,21 +345,21 @@ export default function KundliChart({ kundli }: KundliChartProps) {
 
         {/* Selected House Insight Drawer */}
         <div className="lg:col-span-5 space-y-4">
-          <div className="p-5 rounded-2xl bg-surface-elevated border border-primary/30 space-y-3">
+          <div className="p-5 rounded-2xl bg-[var(--surface-alt)] border border-[var(--line)] space-y-3">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold text-accent uppercase tracking-wider">
+              <span className="text-[12px] font-semibold text-[var(--accent-saffron)] uppercase tracking-wider">
                 Active House Analysis
               </span>
-              <span className="text-xs bg-primary/20 text-primary px-2.5 py-0.5 rounded-full font-medium">
+              <span className="text-[12px] bg-[#f7ee7a] text-[#1a1208] px-2.5 py-0.5 rounded-full font-semibold">
                 House {selectedHouse}
               </span>
             </div>
 
-            <h4 className="font-serif text-lg text-white">{currentHouseInfo.name}</h4>
-            <p className="text-xs text-text-secondary leading-relaxed">{currentHouseInfo.desc}</p>
+            <h4 className="text-[18px] font-medium text-[var(--ink)]">{currentHouseInfo.name}</h4>
+            <p className="text-[13px] text-[var(--ink-muted)] leading-relaxed">{currentHouseInfo.desc}</p>
 
-            <div className="border-t border-white/10 pt-3">
-              <p className="text-[11px] uppercase tracking-wider text-text-secondary mb-2">
+            <div className="border-t border-[var(--line)] pt-3">
+              <p className="text-[11px] uppercase tracking-wider text-[var(--ink-muted)] mb-2">
                 Planets in this Bhava:
               </p>
               {planetsInSelected.length > 0 ? (
@@ -364,23 +367,25 @@ export default function KundliChart({ kundli }: KundliChartProps) {
                   {planetsInSelected.map((pl) => (
                     <span
                       key={pl.name}
-                      className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-surface border border-primary/20 text-xs text-white"
+                      className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--card)] border border-[var(--line)] text-[12px] text-[var(--ink)]"
                     >
                       <span>{pl.symbol}</span>
-                      <strong className="text-primary">{pl.name}</strong>
-                      <span className="text-[10px] text-text-secondary">({pl.degreeFormatted})</span>
+                      <strong className="text-[var(--accent-saffron)]">{pl.name}</strong>
+                      <span className="text-[11px] text-[var(--ink-muted)]">({pl.degreeFormatted})</span>
                     </span>
                   ))}
                 </div>
               ) : (
-                <p className="text-xs text-text-secondary italic">No resident planets (Rashi Lord governs energy)</p>
+                <p className="text-[13px] text-[var(--ink-muted)] italic">
+                  No resident planets (Rashi Lord governs energy)
+                </p>
               )}
             </div>
           </div>
 
           {/* Quick House Selector Grid */}
           <div>
-            <p className="text-[11px] uppercase tracking-wider text-text-secondary mb-2">
+            <p className="text-[11px] uppercase tracking-wider text-[var(--ink-muted)] mb-2">
               Select House to Inspect:
             </p>
             <div className="grid grid-cols-4 sm:grid-cols-6 gap-1.5">
@@ -389,15 +394,16 @@ export default function KundliChart({ kundli }: KundliChartProps) {
                 return (
                   <button
                     key={hNum}
+                    type="button"
                     onClick={() => setSelectedHouse(hNum)}
-                    className={`py-1.5 text-xs font-semibold rounded-lg border transition-all ${
+                    className={`py-1.5 text-[12px] font-semibold rounded-lg border transition-all cursor-pointer ${
                       selectedHouse === hNum
-                        ? "bg-primary text-white border-primary shadow-sm shadow-primary/30"
-                        : "bg-surface text-text-secondary border-white/10 hover:border-white/30"
+                        ? "bg-[#f7ee7a] text-[#1a1208] border-[#c97812]"
+                        : "bg-[var(--card)] text-[var(--ink-muted)] border-[var(--line)] hover:border-[#c97812]"
                     }`}
                   >
                     H-{hNum}
-                    {hasPl && <span className="block text-[9px] text-accent font-normal">•</span>}
+                    {hasPl && <span className="block text-[9px] text-[var(--accent-saffron)] font-normal">•</span>}
                   </button>
                 );
               })}

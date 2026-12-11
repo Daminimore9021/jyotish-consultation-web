@@ -1,26 +1,81 @@
+import React from "react";
+
+const ZODIAC_GLYPHS = ["♈", "♉", "♊", "♋", "♌", "♍", "♎", "♏", "♐", "♑", "♒", "♓"];
+
 export const MandalaSVG = ({ className = "w-full h-full" }: { className?: string }) => (
   <svg className={className} viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <circle cx="250" cy="250" r="240" stroke="currentColor" strokeWidth="1" strokeDasharray="4 8" opacity="0.2" />
-    <circle cx="250" cy="250" r="200" stroke="currentColor" strokeWidth="1" opacity="0.3" />
-    <circle cx="250" cy="250" r="160" stroke="currentColor" strokeWidth="1" strokeDasharray="12 12" opacity="0.4" />
-    
-    <path d="M 250 50 L 250 450 M 50 250 L 450 250 M 108 108 L 392 392 M 108 392 L 392 108" stroke="currentColor" strokeWidth="1" opacity="0.2" />
-    
-    <path d="M 250 80 Q 280 200 420 250 Q 280 300 250 420 Q 220 300 80 250 Q 220 200 250 80 Z" stroke="currentColor" strokeWidth="1" fill="none" opacity="0.3" />
-    <path d="M 250 120 L 330 250 L 250 380 L 170 250 Z" stroke="currentColor" strokeWidth="1" opacity="0.5" />
-    
-    <circle cx="250" cy="250" r="80" stroke="currentColor" strokeWidth="1" opacity="0.6" fill="none" />
-    <circle cx="250" cy="250" r="40" stroke="currentColor" strokeWidth="1" opacity="0.8" fill="none" />
-    
-    {[...Array(12)].map((_, i) => (
-      <circle 
-        key={i}
-        cx={Number((250 + Math.cos(i * 30 * Math.PI / 180) * 200).toFixed(3))} 
-        cy={Number((250 + Math.sin(i * 30 * Math.PI / 180) * 200).toFixed(3))} 
-        r="4" 
-        fill="currentColor" 
-        opacity="0.5" 
-      />
-    ))}
+    {/* Outer Zodiac Ring */}
+    <circle cx="250" cy="250" r="236" stroke="currentColor" strokeWidth="1.2" opacity="0.28" />
+    <circle cx="250" cy="250" r="192" stroke="currentColor" strokeWidth="1.2" opacity="0.32" />
+    <circle
+      cx="250"
+      cy="250"
+      r="164"
+      stroke="currentColor"
+      strokeWidth="1"
+      strokeDasharray="5 7"
+      opacity="0.25"
+    />
+
+    {/* 12 Sector Dividers & Zodiac Symbols */}
+    {ZODIAC_GLYPHS.map((glyph, i) => {
+      const lineAngle = (i * 30 * Math.PI) / 180;
+      const midAngle = ((i * 30 + 15) * Math.PI) / 180;
+      const x1 = Number((250 + Math.cos(lineAngle) * 192).toFixed(2));
+      const y1 = Number((250 + Math.sin(lineAngle) * 192).toFixed(2));
+      const x2 = Number((250 + Math.cos(lineAngle) * 236).toFixed(2));
+      const y2 = Number((250 + Math.sin(lineAngle) * 236).toFixed(2));
+      const gx = Number((250 + Math.cos(midAngle) * 214).toFixed(2));
+      const gy = Number((250 + Math.sin(midAngle) * 214).toFixed(2));
+
+      return (
+        <g key={glyph + i}>
+          <line x1={x1} y1={y1} x2={x2} y2={y2} stroke="currentColor" strokeWidth="1" opacity="0.25" />
+          <text
+            x={gx}
+            y={gy}
+            textAnchor="middle"
+            dominantBaseline="central"
+            fill="currentColor"
+            fontSize="16"
+            opacity="0.45"
+          >
+            {glyph}
+          </text>
+        </g>
+      );
+    })}
+
+    {/* Inner Sacred Vedic Star & Kundli Geometry */}
+    <path
+      d="M 250 58 L 250 442 M 58 250 L 442 250 M 114 114 L 386 386 M 114 386 L 386 114"
+      stroke="currentColor"
+      strokeWidth="1"
+      opacity="0.18"
+    />
+    <polygon
+      points="250,92 386,328 114,328"
+      stroke="currentColor"
+      strokeWidth="1"
+      fill="none"
+      opacity="0.26"
+    />
+    <polygon
+      points="250,408 386,172 114,172"
+      stroke="currentColor"
+      strokeWidth="1"
+      fill="none"
+      opacity="0.26"
+    />
+    <polygon
+      points="250,115 385,250 250,385 115,250"
+      stroke="currentColor"
+      strokeWidth="1"
+      fill="none"
+      opacity="0.28"
+    />
+
+    <circle cx="250" cy="250" r="88" stroke="currentColor" strokeWidth="1" opacity="0.3" />
+    <circle cx="250" cy="250" r="36" stroke="currentColor" strokeWidth="1" opacity="0.35" />
   </svg>
 );
